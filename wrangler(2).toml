@@ -1,0 +1,22 @@
+# Browser MCP Bridge — config for GitHub -> Cloudflare Workers Builds
+# "name" must be EXACTLY the name of your existing Worker in the dashboard
+# (the first part of  <name>.<account>.workers.dev), otherwise a new Worker is created.
+name = "worker"
+main = "worker.js"
+compatibility_date = "2025-09-01"
+
+# Keep variables you set in the dashboard (otherwise a deploy from this file can wipe them).
+keep_vars = true
+
+# Durable Object used as the meeting point between the MCP request and the extension's WebSocket.
+[[durable_objects.bindings]]
+name = "HUB"
+class_name = "BrowserHub"
+
+# Registers the class (SQLite-backed; required on the free plan). Never edit an existing tag; add a new [[migrations]] block for future changes.
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["BrowserHub"]
+
+# MCP_SECRET is NOT here on purpose (it would be public on GitHub).
+# Add it in the dashboard: Worker -> Settings -> Variables and Secrets -> type "Secret" -> MCP_SECRET = 10 digits.
